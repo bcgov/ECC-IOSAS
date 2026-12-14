@@ -1,4 +1,4 @@
-FROM artifacts.developer.gov.bc.ca/docker-remote/node:22.23.4-alpine3.23 as build-stage
+FROM artifacts.developer.gov.bc.ca/docker-remote/node:22.24.0-alpine3.24 as build-stage
 ENV HOME_CLIENT /opt/app-root/src/app
 USER root
 RUN mkdir -p ${HOME_CLIENT}
