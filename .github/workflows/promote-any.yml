@@ -32,13 +32,15 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: ci-config-${{ inputs.oc_env_suffix }}
     timeout-minutes: 20
+    permissions:
+      contents: write
     environment:
       name: ${{ inputs.oc_env_suffix }}
     steps:
       - name: Set Date time
         run: echo "DATE_TIME=$(date ''+%Y%m%d%H%M%S'')" >> $GITHUB_ENV
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Setup Dynamic env vars
         working-directory: './tools'
         run: |

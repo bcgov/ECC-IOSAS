@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: ci-config-${{ github.ref }}
     timeout-minutes: 20
+    permissions:
+      contents: write
     environment:
       name: ${{ github.base_ref }}
     steps:
@@ -34,7 +36,7 @@ jobs:
         run: |
           echo "ENV_PREFIX=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Set env
         working-directory: './tools'
         run: |
